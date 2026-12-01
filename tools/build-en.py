@@ -114,6 +114,7 @@ PAIRS = [
     ('alt="Sahada kurulmuş çadır kampı"', 'alt="Field tent camp"'),
     ('alt="Yayın kontrol odası"', 'alt="Broadcast control room"'),
     ('alt="Bina cephesine kurulu uydu antenleri"', 'alt="Satellite dishes mounted on a building"'),
+    ('Diğer sektörler için kaydırın', 'Swipe for more industries'),
     ('aria-label="Lisanslar"', 'aria-label="Licences"'),
     ("<strong>Uydu Haberleşme Hizmeti (B)</strong><span>BTK yetkilendirmesi</span>", "<strong>Satellite Communications Service (B)</strong><span>Authorised by BTK, Türkiye</span>"),
     ("<strong>İnternet Servis Sağlayıcı (İSS)</strong><span>BTK yetkilendirmesi</span>", "<strong>Internet Service Provider (ISP)</strong><span>Authorised by BTK, Türkiye</span>"),
