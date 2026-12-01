@@ -51,7 +51,7 @@ a { color: inherit; }
 .site-header.scrolled, .site-header.open { background: rgba(7,21,40,0.96); backdrop-filter: blur(10px); box-shadow: 0 1px 0 var(--line-dark); }
 .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 24px; }
 .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--white); font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 1.25rem; letter-spacing: -0.01em; }
-.logo svg { width: 34px; height: 34px; flex-shrink: 0; }
+.logo svg, .logo .logo-mark { height: 34px; width: auto; flex-shrink: 0; }
 .logo b { font-weight: inherit; }
 .logo span { color: var(--accent); }
 .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; }

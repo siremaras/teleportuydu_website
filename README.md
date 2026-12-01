@@ -33,7 +33,7 @@ python3 tools/build-en.py
 - [ ] Teklif formu şu an ziyaretçinin e-posta uygulamasını açıyor. Formun doğrudan gelen kutusuna düşmesi için Formspree, Web3Forms gibi bir servis ya da sunucuda PHP gerekir.
 - [ ] Teklif talepleri için `satis@` veya `info@` adresi açılırsa formdaki `data-to` ve iletişim bilgileri güncellenmeli (şu an `noc@`).
 - [ ] Tesis, anten ve NOC fotoğrafları eklenmeli (şu an çizimler kullanılıyor).
-- [ ] Gerçek logo varsa `assets/logo.svg` değiştirilmeli.
+- [x] Gerçek logo eklendi (`assets/logo-mark.svg` beyaz, `assets/favicon.svg` koyu zeminli).
 - [ ] Referans müşteri logoları ve rakamlar (izinli olanlar) eklenmeli.
 - [ ] KVKK metni hukukçuya kontrol ettirilmeli.
 - [ ] Gerçek alan adına taşınınca `404.html` içindeki `/teleportuydu_website/` yolları `/` yapılmalı.
