@@ -13,6 +13,7 @@ $TO        = 'noc@teleportuydu.com.tr';       // Teklif taleplerinin gideceği a
 $FROM      = 'noreply@teleportuydu.com.tr';   // Alan adınıza ait bir gönderen adresi olmalı
 $FROM_NAME = 'TeleportUydu Web Sitesi';
 $COOLDOWN  = 30;                          // Aynı ziyaretçi için iki gönderim arası (saniye)
+$MAX_PER_HOUR = 5;                        // Aynı IP adresinden saatte en fazla gönderim
 // -------------------------------------------------------------------------
 
 // mail-test.php bu dosyayı yalnızca fonksiyonları için yükler
@@ -67,6 +68,15 @@ if (!isset($_SERVER['REQUEST_METHOD']) || $_SERVER['REQUEST_METHOD'] !== 'POST')
     respond(false, 'method', 405);
 }
 
+// Başka sitelerden gönderilen istekleri reddet (tarayıcı Origin bildiriyorsa)
+if (!empty($_SERVER['HTTP_ORIGIN']) && !empty($_SERVER['HTTP_HOST'])) {
+    $originHost = parse_url($_SERVER['HTTP_ORIGIN'], PHP_URL_HOST);
+    $selfHost   = preg_replace('/:\d+$/', '', $_SERVER['HTTP_HOST']);
+    if (!$originHost || strcasecmp(preg_replace('/^www\./i', '', $originHost), preg_replace('/^www\./i', '', $selfHost)) !== 0) {
+        respond(false, 'method', 403);
+    }
+}
+
 // Bal küpü (honeypot): gerçek kullanıcılar bu gizli alanı boş bırakır
 if (!empty($_POST['website'])) {
     respond(true, 'ok');
@@ -77,6 +87,17 @@ if (!empty($_POST['website'])) {
 $sessionOk = (function_exists('session_status') && session_status() === PHP_SESSION_ACTIVE) || @session_start();
 if ($sessionOk && isset($_SESSION['contact_last']) && time() - $_SESSION['contact_last'] < $COOLDOWN) {
     respond(false, 'rate', 429);
+}
+// Çerez kullanmayan botlara karşı IP başına sınır: 1 saatte en fazla $MAX_PER_HOUR gönderim
+$ipFile = null;
+$ipHits = array();
+if (!empty($_SERVER['REMOTE_ADDR'])) {
+    $ipFile = rtrim(sys_get_temp_dir(), '/\\') . '/tu_contact_' . md5($_SERVER['REMOTE_ADDR']);
+    $raw = @file_get_contents($ipFile);
+    $ipHits = $raw ? array_filter(array_map('intval', explode(',', $raw)), function ($t) { return $t > time() - 3600; }) : array();
+    if (count($ipHits) >= $MAX_PER_HOUR) {
+        respond(false, 'rate', 429);
+    }
 }
 
 $name     = field('name', 100);
@@ -163,6 +184,10 @@ if (!$sent) {
 if ($sessionOk) {
     $_SESSION['contact_last'] = time();
 }
+if ($ipFile) {
+    $ipHits[] = time();
+    @file_put_contents($ipFile, implode(',', $ipHits), LOCK_EX);
+}
 respond(true, 'ok');
 
 /**
@@ -180,7 +205,10 @@ function smtp_candidates($c)
     foreach (smtp_hosts_from_mx($c['user']) as $h) {
         $hosts[] = $h;
     }
-    foreach (array(true, false) as $v) {          // false: sertifika adı uyuşmuyorsa
+    // Sertifikası doğrulanamayan uzak sunuculara şifre gönderilmez; yalnızca
+    // contact-config.php içinde 'verify_ssl' => false açıkça yazıldıysa denenir.
+    $modes = $verify ? array(true) : array(true, false);
+    foreach ($modes as $v) {
         foreach (array_unique($hosts) as $h) {
             $list[] = array($h, 587, 'tls', $v);
             $list[] = array($h, 465, 'ssl', $v);

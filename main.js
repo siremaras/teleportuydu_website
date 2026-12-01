@@ -1,5 +1,6 @@
 // TeleportUydu — menü, kaydırma efekti, form
 (function () {
+    document.documentElement.classList.remove('no-js');
     var header = document.querySelector('.site-header');
     var toggle = document.querySelector('.menu-toggle');
     var links = document.querySelectorAll('.nav-links a');

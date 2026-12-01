@@ -15,6 +15,7 @@ Bilgisayarda açmak için klasörde `python3 -m http.server` çalıştırıp htt
 | `index.html` | Türkçe ana sayfa |
 | `en/index.html` | İngilizce sayfa (`tools/build-en.py` ile üretilir, elle düzenlemeyin) |
 | `kvkk.html` | KVKK aydınlatma metni (taslak, hukukçu kontrolü gerekir) |
+| `en/privacy.html` | KVKK metninin İngilizcesi |
 | `404.html` | Bulunamayan sayfa |
 | `style.css` | Tüm stiller; renkler en üstte `:root` içinde |
 | `main.js` | Mobil menü, kaydırma efekti, teklif formu |
@@ -53,3 +54,10 @@ Sektör kartları ve Hakkımızda görseli Unsplash'ten, [Unsplash Lisansı](htt
 5. Siteden kendinize bir deneme talebi gönderin.
 
 Not: GitHub Pages PHP çalıştırmaz. Önizlemede form, ziyaretçinin e-posta uygulamasını açarak çalışır. 404 sayfası canlı alan adına göre ayarlıdır, önizlemede stilsiz görünebilir.
+
+## Güvenlik
+
+- `.htaccess` güvenlik başlıklarını (CSP, HSTS, X-Frame-Options vb.) ekler, klasör listelemeyi kapatır, şifre ve geliştirme dosyalarını dışarıya kapatır.
+- Siteye yeni bir dış kaynak (ör. başka bir görsel sitesi, analiz aracı) eklenirse `.htaccess` içindeki `Content-Security-Policy` satırına o adres eklenmelidir, yoksa tarayıcı onu engeller.
+- `contact.php`: başka sitelerden gönderimi reddeder, gizli tuzak alanı, oturum ve IP başına gönderim sınırı (saatte 5) vardır, e-posta başlıklarına satır sonu eklenemez, sertifikası doğrulanamayan sunuculara şifre gönderilmez.
+- `contact-config.php` (e-posta şifresi) GitHub'a hiç yüklenmez, sadece sunucuda durur.
