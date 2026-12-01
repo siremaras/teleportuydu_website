@@ -250,3 +250,12 @@ section { padding: var(--section-y) 0; }
 .reveal.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
 .no-js .reveal { opacity: 1; transform: none; }
+
+/* Altyapı ve sosyal */
+.infra { background: var(--white); padding-top: calc(var(--section-y) * 0.8); }
+.infra-grid { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 1020px) { .infra-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .infra-grid { grid-template-columns: 1fr; } }
+.social { display: inline-grid; place-items: center; width: 38px; height: 38px; margin-top: 18px; border-radius: 10px; border: 1px solid var(--line-dark); color: var(--on-dark-muted); }
+.social:hover { color: var(--white); border-color: rgba(255,255,255,0.35); }
+.social svg { width: 18px; height: 18px; }

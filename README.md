@@ -37,4 +37,4 @@ python3 tools/build-en.py
 - [ ] Referans müşteri logoları ve rakamlar (izinli olanlar) eklenmeli.
 - [ ] KVKK metni hukukçuya kontrol ettirilmeli.
 - [ ] Gerçek alan adına taşınınca `404.html` içindeki `/teleportuydu_website/` yolları `/` yapılmalı.
-- [ ] Varsa LinkedIn ve diğer sosyal hesap linkleri altbilgiye eklenmeli.
+- [x] LinkedIn eklendi.
