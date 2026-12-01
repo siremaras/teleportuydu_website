@@ -148,7 +148,7 @@ PAIRS = [
     ("34959 Tuzla / İstanbul, Türkiye", "34959 Tuzla, Istanbul, Türkiye"),
     ("Haritada göster", "Show on map"),
     ('title="TeleportUydu konumu, Google Haritalar"', 'title="TeleportUydu location, Google Maps"'),
-    ('&hl=tr&z=15&output=embed', '&hl=en&z=15&output=embed'),
+    ('!3m2!1str!2str!4v1796130988302!5m2!1str!2str', '!3m2!1sen!2str!4v1796130988302!5m2!1sen!2str'),
     ("<strong>Çalışma saatleri</strong><span>7 gün 24 saat</span>", "<strong>Hours</strong><span>24 hours, 7 days a week</span>"),
     ('id="teklif" data-to="noc@teleportuydu.com.tr" data-lang="tr"', 'id="teklif" data-to="noc@teleportuydu.com.tr" data-lang="en"'),
     ("<h3>Teklif alın</h3>", "<h3>Request a quote</h3>"),
