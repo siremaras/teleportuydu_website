@@ -361,3 +361,10 @@ section { padding: var(--section-y) 0; }
 /* iOS'ta forma dokununca sayfa yakınlaşmasın */
 @media (max-width: 1024px) { .field input, .field select, .field textarea { font-size: 16px; } }
 @media (max-width: 600px) { .swipe-hint { display: flex; } }
+/* Telefonda dünya çizimi başlığın arkasında, sağ üstte soluk bir arka plan öğesi */
+@media (max-width: 600px) {
+    .hero { padding-top: 112px; }
+    .hero-grid { position: static; }
+    .hero-art { position: absolute; top: 64px; right: -70px; width: 260px; max-width: none; margin: 0; opacity: 0.35; pointer-events: none; z-index: 0; }
+    .hero-grid > div:first-child { position: relative; z-index: 1; }
+}
