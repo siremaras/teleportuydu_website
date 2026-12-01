@@ -34,6 +34,13 @@
         items.forEach(function (el) { el.classList.add('in'); });
     }
 
+    // Yüklenemeyen görselleri gizle (arkadaki lacivert zemin görünsün)
+    document.querySelectorAll('.sector-img img, .about-visual img').forEach(function (img) {
+        function hide() { img.style.visibility = 'hidden'; }
+        if (img.complete && img.naturalWidth === 0) hide();
+        img.addEventListener('error', hide);
+    });
+
     // Telif yılı otomatik
     document.querySelectorAll('.year').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 

@@ -273,3 +273,11 @@ section { padding: var(--section-y) 0; }
 .wa-float:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(7,21,40,0.3); }
 .wa-float svg { width: 24px; height: 24px; }
 @media (max-width: 600px) { .wa-float { right: 16px; bottom: 16px; padding: 14px; } .wa-float span { display: none; } }
+
+/* Sektör ve hakkımızda görselleri */
+.sector { overflow: hidden; padding-top: 0; }
+.sector-img { margin: 0 -22px 18px; aspect-ratio: 16 / 10; background: linear-gradient(160deg, var(--navy-700), var(--navy-900)); overflow: hidden; }
+.sector-img img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.9); transition: transform .5s var(--ease); }
+.sector:hover .sector-img img { transform: scale(1.04); }
+.sector .icon { margin-top: -42px; position: relative; background: var(--navy-800); border: 1px solid var(--line-dark); }
+.about-visual img { width: 100%; height: 100%; object-fit: cover; }
