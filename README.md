@@ -18,6 +18,9 @@ Bilgisayarda açmak için klasörde `python3 -m http.server` çalıştırıp htt
 | `404.html` | Bulunamayan sayfa |
 | `style.css` | Tüm stiller; renkler en üstte `:root` içinde |
 | `main.js` | Mobil menü, kaydırma efekti, teklif formu |
+| `contact.php` | Teklif formunu e-posta olarak gönderir (Natro'da çalışır) |
+| `contact-config.example.php` | SMTP ayar örneği |
+| `.htaccess` | https/www yönlendirmesi, temiz adresler, güvenlik ve önbellek |
 | `assets/` | Logo ve paylaşım görseli |
 
 ## İngilizce sayfayı güncellemek
@@ -30,15 +33,23 @@ python3 tools/build-en.py
 
 ## Yayına almadan önce yapılacaklar
 
-- [ ] Teklif formu şu an ziyaretçinin e-posta uygulamasını açıyor. Formun doğrudan gelen kutusuna düşmesi için Formspree, Web3Forms gibi bir servis ya da sunucuda PHP gerekir.
 - [ ] Teklif talepleri için `satis@` veya `info@` adresi açılırsa formdaki `data-to` ve iletişim bilgileri güncellenmeli (şu an `noc@`).
 - [ ] Hakkımızda bölümündeki görsel, kendi tesis/anten/NOC fotoğrafımızla değiştirilmeli (şu an stok fotoğraf).
 - [x] Gerçek logo eklendi (`assets/logo-mark.svg` beyaz, `assets/favicon.svg` koyu zeminli).
 - [ ] Referans müşteri logoları ve rakamlar (izinli olanlar) eklenmeli.
 - [ ] KVKK metni hukukçuya kontrol ettirilmeli.
-- [ ] Gerçek alan adına taşınınca `404.html` içindeki `/teleportuydu_website/` yolları `/` yapılmalı.
 - [x] LinkedIn eklendi.
 
 ## Görseller
 
 Sektör kartları ve Hakkımızda görseli Unsplash'ten, [Unsplash Lisansı](https://unsplash.com/license) ile (ticari kullanım ücretsiz, atıf zorunlu değil) kullanılıyor ve doğrudan images.unsplash.com'dan yükleniyor. Fotoğrafçılar: Natalia Grela (sondaj kulesi), Adem Percem (telekom kulesi), Hector Elizalde (yolcu gemisi), Gabriel Xavier (offshore platform), Prahlad Inala (maden), Igor Saikin ve Albert Sukhanov (kontrol odaları), Andrew A (çadır kampı), Pawel Czerwinski (uydu antenleri).
+
+## Natro'ya yükleme
+
+1. Depodaki dosyaların hepsini (`tools/` ve `README.md` hariç) Natro'da `public_html` klasörüne yükleyin. `.htaccess` gizli dosyadır, dosya yöneticisinde "gizli dosyaları göster" açık olsun.
+2. Natro panelinden bir e-posta hesabı açın (örn. `noreply@teleportuydu.com.tr`).
+3. Sunucuda `contact-config.example.php` dosyasını kopyalayıp adını `contact-config.php` yapın, içine bu hesabın şifresini yazın. Bu dosya GitHub'a yüklenmez.
+4. Talepler `contact.php` içindeki `$TO` adresine gider (şu an `noc@`). Satış adresi açılırsa orayı değiştirin.
+5. Siteden kendinize bir deneme talebi gönderin.
+
+Not: GitHub Pages PHP çalıştırmaz. Önizlemede form, ziyaretçinin e-posta uygulamasını açarak çalışır. 404 sayfası canlı alan adına göre ayarlıdır, önizlemede stilsiz görünebilir.

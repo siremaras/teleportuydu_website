@@ -352,7 +352,9 @@
                 </div>
             </div>
 
-            <form class="form" id="teklif" data-to="noc@teleportuydu.com.tr" data-lang="tr" novalidate>
+            <form class="form" id="teklif" action="contact.php" method="post" data-to="noc@teleportuydu.com.tr" data-lang="tr" novalidate>
+                <input type="hidden" name="lang" value="tr">
+                <div class="hp-field" aria-hidden="true"><label for="f-website">Web sitesi</label><input id="f-website" name="website" tabindex="-1" autocomplete="off"></div>
                 <h3>Teklif alın</h3>
                 <p>Formu doldurun, ekibimiz en kısa sürede size dönsün.</p>
                 <div class="form-row">
@@ -375,7 +377,7 @@
                 <div class="field"><label for="f-msg">İhtiyacınız</label><textarea id="f-msg" name="message" placeholder="Bağlantı hızı, kullanıcı sayısı, süre gibi bilgiler" required></textarea></div>
                 <label class="consent"><input type="checkbox" name="consent" required> <span><a href="kvkk.html">KVKK Aydınlatma Metni</a>'ni okudum, bilgilerimin teklif hazırlamak için işlenmesini kabul ediyorum.</span></label>
                 <button class="btn btn-primary" type="submit">Teklif talebini gönder</button>
-                <p class="form-note" role="status" aria-live="polite">Gönder'e bastığınızda e-posta uygulamanız hazır bir mesajla açılır.</p>
+                <p class="form-note" role="status" aria-live="polite">Talebiniz doğrudan ekibimize iletilir.</p>
             </form>
         </div>
     </section>

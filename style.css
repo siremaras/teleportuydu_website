@@ -368,3 +368,10 @@ section { padding: var(--section-y) 0; }
     .hero-art { position: absolute; top: 64px; right: -70px; width: 260px; max-width: none; margin: 0; opacity: 0.35; pointer-events: none; z-index: 0; }
     .hero-grid > div:first-child { position: relative; z-index: 1; }
 }
+
+/* Form: bal küpü alanı gizli, durum mesajları */
+.hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form { position: relative; }
+.form-note.is-ok { color: #067647; font-weight: 600; }
+.form-note.is-error { color: #b42318; font-weight: 600; }
+.form .btn[disabled] { opacity: .7; cursor: wait; }

@@ -352,7 +352,9 @@
                 </div>
             </div>
 
-            <form class="form" id="teklif" data-to="noc@teleportuydu.com.tr" data-lang="en" novalidate>
+            <form class="form" id="teklif" action="../contact.php" method="post" data-to="noc@teleportuydu.com.tr" data-lang="en" novalidate>
+                <input type="hidden" name="lang" value="en">
+                <div class="hp-field" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" tabindex="-1" autocomplete="off"></div>
                 <h3>Request a quote</h3>
                 <p>Fill in the form and our team will get back to you shortly.</p>
                 <div class="form-row">
@@ -375,7 +377,7 @@
                 <div class="field"><label for="f-msg">Requirements</label><textarea id="f-msg" name="message" placeholder="Bandwidth, number of users, duration, etc." required></textarea></div>
                 <label class="consent"><input type="checkbox" name="consent" required> <span>I have read the <a href="../kvkk.html">privacy notice</a> and agree to my details being used to prepare a quote.</span></label>
                 <button class="btn btn-primary" type="submit">Send quote request</button>
-                <p class="form-note" role="status" aria-live="polite">Pressing send opens your email app with a pre-filled message.</p>
+                <p class="form-note" role="status" aria-live="polite">Your request goes straight to our team.</p>
             </form>
         </div>
     </section>
